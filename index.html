@@ -1,0 +1,296 @@
+<title>Druid Forms Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a field guide. Sticky section nav, a grid of form "specimen" cards, one open form shown as a detail sheet. */
+:root{
+  --bg:#eef1ea; --surface:#f8faf5; --ink:#1d2b24; --muted:#5a6a60; --line:#cfd8cc;
+  --moss:#2f6b4f; --moss-soft:#dbe8dd; --amber:#b36b10; --amber-soft:#f6e6cc; --tile:#16241d;
+  --f-display:"Marcellus","Palatino Linotype",Georgia,serif;
+  --f-body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111a16; --surface:#17231d; --ink:#e3ebe4; --muted:#9db0a3; --line:#2b3c33;
+  --moss:#7cc49c; --moss-soft:#1f3a2c; --amber:#f0aa4a; --amber-soft:#3a2a12; --tile:#0b120e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111a16; --surface:#17231d; --ink:#e3ebe4; --muted:#9db0a3; --line:#2b3c33;
+  --moss:#7cc49c; --moss-soft:#1f3a2c; --amber:#f0aa4a; --amber-soft:#3a2a12; --tile:#0b120e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-height:1.2;margin:0}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)} h3{font-size:1.25rem}
+p{margin:0} a{color:var(--moss)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+kbd,code{font-family:var(--f-mono);font-size:.82em;background:var(--moss-soft);border-radius:4px;padding:.1em .4em}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;padding-block:10px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-size:1.2rem;white-space:nowrap}
+.brand span{color:var(--amber)}
+nav.sections{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+nav.sections a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem;padding:6px 10px;border-radius:6px;white-space:nowrap}
+nav.sections a:hover{color:var(--ink);background:var(--moss-soft)}
+.search{width:min(320px,100%)}
+.search input{width:100%;font:inherit;font-size:.9rem;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+
+.hero{padding-block:56px 40px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem)}
+.hero .lede{font-size:1.15rem;color:var(--muted);max-width:56ch;margin-top:16px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--moss-soft);color:var(--moss)}
+.chip.amber{background:var(--amber-soft);color:var(--amber)}
+.wheel{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.wheel button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s}
+.wheel .tile{width:100%;aspect-ratio:1;background:var(--tile);border-radius:12px;display:grid;place-items:center}
+.wheel .lbl{font-size:.78rem;font-weight:700;color:var(--muted)}
+.wheel button:hover,.wheel button:focus-visible{transform:translateY(-3px)}
+.wheel button:hover .tile,.wheel button:focus-visible .tile{outline:2px solid var(--amber)}
+.wheel button:hover .lbl{color:var(--ink)}
+.wheel img{width:72%;image-rendering:auto}
+
+section.block{padding-block:48px;border-top:1px solid var(--line);scroll-margin-top:70px}
+.block-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.block-head p{color:var(--muted);max-width:60ch}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.step h3{font-size:1.1rem}
+.step ul{margin:0;padding-left:18px;color:var(--muted);font-size:.95rem}
+
+.forms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.form-card{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.form-card img{width:44px;height:44px;border-radius:8px;background:var(--tile);padding:4px}
+.form-card b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.05rem}
+.form-card small{color:var(--muted);font-size:.8rem}
+.form-card[aria-selected="true"]{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.form-card:focus-visible{outline:2px solid var(--amber)}
+
+.sheet{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:200px 1fr;gap:28px}
+.sheet .portrait{background:var(--tile);border-radius:12px;aspect-ratio:1;display:grid;place-items:center;max-width:100%}
+.sheet .portrait img{width:70%}
+.sheet .meta{display:flex;flex-direction:column;gap:10px;margin-top:14px;font-size:.9rem;color:var(--muted)}
+.skins{display:flex;flex-wrap:wrap;gap:6px}
+.skins span{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ink)}
+.abilities{display:grid;gap:12px;margin-top:16px}
+.ability{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:12px;border-radius:10px;background:var(--bg)}
+.ability img{width:52px;height:52px;border-radius:8px;background:var(--tile)}
+.ability .ph{width:52px;height:52px;border-radius:8px;background:var(--tile);display:grid;place-items:center;color:var(--moss);font-family:var(--f-display);font-size:1.4rem}
+.ability h4{margin:0;font-size:1rem;font-weight:700}
+.ability p{font-size:.94rem}
+.ability .input{color:var(--muted);font-size:.85rem}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.stat{font-family:var(--f-mono);font-size:.75rem;padding:2px 8px;border-radius:5px;background:var(--amber-soft);color:var(--amber);font-variant-numeric:tabular-nums}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.panel ul{margin:0;padding-left:18px}
+.panel li+li{margin-top:6px}
+.tier-track{display:flex;gap:0;flex-wrap:wrap}
+.tier-track span{flex:1;min-width:90px;text-align:center;padding:10px 6px;font-weight:700;font-size:.9rem;border:1px solid var(--line);margin-left:-1px;background:var(--surface)}
+.tier-track span:first-child{border-radius:8px 0 0 8px;margin-left:0}
+.tier-track span:last-child{border-radius:0 8px 8px 0;background:var(--amber-soft);color:var(--amber)}
+
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;color:var(--muted)}
+.cl h4{font-family:var(--f-display);font-weight:400;font-size:1.1rem;margin:18px 0 6px}
+.cl ul{margin:0;padding-left:18px}
+.cl li+li{margin-top:6px}
+.older{display:grid;gap:8px;margin-top:20px}
+.older div{display:grid;grid-template-columns:80px 1fr;gap:12px;font-size:.92rem}
+.older b{font-family:var(--f-mono);font-size:.85rem;color:var(--amber)}
+
+.check{font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:999px;border:1px dashed var(--amber);color:var(--amber);vertical-align:middle;white-space:nowrap}
+.draft{background:var(--amber-soft);border:1px dashed var(--amber);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.draft li{font-size:.92rem}
+.hit{background:var(--amber-soft);border-radius:3px}
+footer{padding-block:40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+.empty{color:var(--muted);font-style:italic}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-block:32px}
+  .sheet{grid-template-columns:1fr}
+  .sheet .portrait{width:120px}
+  .cols{grid-template-columns:1fr}
+  .search{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="brand">Druid <span>Forms</span></div>
+  <nav class="sections" aria-label="Sections">
+    <a href="#start">Getting started</a><a href="#forms">Forms</a><a href="#totem">Human Totem</a>
+    <a href="#hotkeys">Hotkeys</a><a href="#progression">Progression</a><a href="#server">Server owners</a>
+    <a href="#faq">FAQ</a><a href="#changelog">Changelog</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="app"></main>
+<script type="application/json" id="guide-data">{"schemaVersion": 1, "product": "Druid Forms", "release": "3.8.0", "overview": {"pitch": "Choose from ten nature-powered forms for combat, healing, gathering, travel, flight and swimming. Keep the Druid Totem for Human-form magic and menus; with the default server setting, it is no longer required just to transform.", "keyFeatures": ["10 form classes and 59 selectable creature skins, as confirmed by the implemented-skin resolver check.", "Native Hytale menus, Controls-screen form hotkeys, saved skin preferences and per-form camera zoom memory.", "Class-specific abilities, with six classes progressing through four tiers.", "Human-form Astral Pulse plus equipable Rootlight Spirit and Living Thorns runestones.", "Flight-form Hawk Eyes: hold left-click for 6x zoom; right-click remains the form wheel. Uses a custom Druid icon and green/amber overlay."]}, "gettingStarted": {"install": ["Use Druid Forms 3.8.0 with Hytale Update 8 (0.8.x). The package declares ServerVersion >=0.8.0-pre.8 and <0.9.0.", "Place the single DruidForms-3.8.0.jar in the active Hytale UserData/Mods folder for local play, or the server's active mods folder for a dedicated server.", "Ensure clients and server use compatible mod versions. No HyUI or other external mod dependency is required.", "For Update 7 (0.7.x), use Druid Forms 3.7.3 instead."], "totem": {"purpose": "In Human form, the Druid Totem casts Astral Pulse, opens the native Forms/skin menu with Secondary, and enables equipped runestones.", "requiredToTransformByDefault": false, "details": "The optional server setting requireTotemToTransform=true restores the earlier held-or-hotbar Druid-item requirement.", "recipe": {"note": "Craft it at the Druid Shrine."}}, "transform": {"hotkeys": "Bind one of the Druid: <Form> actions in Hytale Controls; all twelve actions ship unbound. Each form action switches from Human, swaps directly from another form, or returns to Human when used in its own form.", "formWheel": "Bind Druid: Form Wheel in Controls. Its key opens the native form wheel when no page/window is open. Close the wheel with Esc. The key does not close an already open page in the live client.", "command": "Use /shapeshift <form> (for example /shapeshift guardian or /shapeshift flight); /shapeshift human returns to Human. The route uses normal permission, cooldown, unlock and inventory-safety checks.", "menuCommand": "/shapeshift menu opens the class/skin menu; /shapeshift help lists command help."}}, "forms": [{"name": "Guardian", "role": "Defense and crowd control.", "tiered": true, "tierUnlock": "Starts at Uncommon (Tier 1); Shrine progression advances Bear/Guardian through Verdant, Primal and Elder.", "skins": ["Grizzly", "Polar Bear", "Voidtaken Bear", "Werewolf"], "skinsCount": 4, "abilities": [{"name": "Slash", "input": "Primary / left-click with the Guardian attack item selected.", "effect": "Melee slash; 10/12/14/16 base damage from Uncommon through Elder.", "cooldownSeconds": null, "durationSeconds": null, "attackIntervalSeconds": 1.25}, {"name": "Ground Slam", "input": "Primary / left-click with Ground Slam selected.", "effect": "3-block area; 14/18/22/26 base damage, knockback and 2.5-second slow by tier.", "cooldownSeconds": 8.5, "durationSeconds": 2.5}, {"name": "Oakenshield", "input": "Primary / left-click with Oakenshield selected.", "effect": "Reduces physical and projectile damage.", "cooldownSeconds": 25, "durationSeconds": 5}, {"name": "Challenging Roar", "input": "Primary / left-click with the roar item selected.", "effect": "Draws enemy attention within 28 blocks; resistant enemies may take a 1-damage wake-up hit.", "cooldownSeconds": 22, "durationSeconds": 5}, {"name": "Terrifying Roar", "input": "Primary / left-click with the roar item selected.", "effect": "Frightens hostile enemies within 28 blocks into fleeing.", "cooldownSeconds": 30, "durationSeconds": 2.5}], "icons": ["slash.png", "ground_slam.png", "oakenshield.png", "challenging_roar.png", "terrifying_roar.png"]}, {"name": "Warden", "role": "Healing and group support.", "tiered": true, "tierUnlock": "Starts at Uncommon (Tier 1); progresses through Verdant, Primal and Elder.", "skins": ["Kweebec Rootling", "Kweebec Elder"], "skinsCount": 2, "abilities": [{"name": "Life Seed", "input": "Primary / left-click with Life Seed selected.", "effect": "Plants a seed healing players within 5 blocks over 10 seconds. Amount scales with Warden tier; up to 50% more healing goes to badly hurt targets.", "cooldownSeconds": 20, "durationSeconds": 10, "healingAmountByTier": {"value": null, "unverified": true}}, {"name": "Gaia's Touch", "input": "Primary / left-click with Gaia's Touch selected.", "effect": "Instantly heals the most injured player within 8 blocks, including the caster; if nobody nearby is more injured, heals the caster. Base self-heal values by tier: 50/60/70/80.", "cooldownSeconds": 30, "durationSeconds": 0}, {"name": "Spring of Renewal", "input": "Primary / left-click with Spring of Renewal selected.", "effect": "Creates an 8-second spring healing players within 5 blocks each second; 5/6/7/8 health per second by tier. Target healing scales up to +50% with missing health.", "cooldownSeconds": 45, "durationSeconds": 8}, {"name": "Nature's Resurgence", "input": "Primary / left-click with Nature's Resurgence selected.", "effect": "Instantly heals players within 5 blocks for 25/30/35/45 health by tier; target healing scales up to +50% with missing health.", "cooldownSeconds": 30, "durationSeconds": 0}], "plannedSkins": [{"name": "Kweebec Treesinger", "availability": "Coming Soon in SkinRegistry; backing animal is not implemented, so it is not selectable."}], "icons": ["life_seed.png", "gaias_touch.png", "spring_of_renewal.png", "natures_resurgence.png"]}, {"name": "Prowler", "role": "Predator melee, stealth and ambush.", "tiered": true, "tierUnlock": "Starts at Uncommon (Tier 1); progresses through Verdant, Primal and Elder.", "skins": ["Tiger / Sabertooth", "Hyena", "Snow Leopard", "Black Wolf", "White Wolf", "Cave Raptor"], "skinsCount": 6, "abilities": [{"name": "Claw", "input": "Primary / left-click with the claw item selected.", "effect": "Quick slashes for 11/12/14/15 base damage; combo stabs deal 14/16/18/20.", "cooldownSeconds": null, "durationSeconds": null, "attackIntervalSeconds": 0.7}, {"name": "Bite / Rend", "input": "Primary / left-click with Bite selected.", "effect": "24 base bite damage plus a bleeding Rend. Rend ticks every 5 seconds for 16 seconds at lower tiers; Elder extends it to 31 seconds. Damage per tick scales by tier; reapplying extends remaining duration.", "cooldownSeconds": 10, "durationSeconds": 16, "cooldownCondition": "On hit", "damagePerTick": {"value": "6/6/12/12 by tier", "unverified": false}}, {"name": "Pounce", "input": "Primary / left-click with Pounce selected.", "effect": "Leaps forward and strikes for 16 base damage, or 24 from Stealth.", "cooldownSeconds": 12, "durationSeconds": null}, {"name": "Stealth", "input": "Primary / left-click with Stealth selected; cancel with the action again.", "effect": "Hides until attacking, taking damage or cancelling; movement is halved. Requires 6 seconds out of combat.", "cooldownSeconds": 12, "cooldownStarts": "After leaving Stealth", "durationSeconds": null}], "icons": ["claw.png", "bite.png", "pounce.png", "stealth.png"]}, {"name": "Stalker", "role": "Aquatic hunting, ambush and burst movement.", "tiered": true, "tierUnlock": "Starts at Uncommon (Tier 1); progresses through Verdant, Primal and Elder.", "skins": ["Shark", "Piranha", "Snapjaw", "Crocodile"], "skinsCount": 4, "abilities": [{"name": "Shark Tooth", "input": "Primary attack with Shark Tooth selected.", "effect": "Bites in a frontal arc reaching 3.7 blocks for 20/23/26/29 base damage by tier; deals extra damage to the marked target.", "cooldownSeconds": null, "durationSeconds": null}, {"name": "Surge", "input": "Primary / left-click with Surge selected.", "effect": "Surges forward in water, with a weaker burst on land; cannot start in midair.", "cooldownSeconds": 7.5, "durationSeconds": null}, {"name": "Dive", "input": "Primary / left-click with Dive selected.", "effect": "Dives downward while submerged with slight forward movement.", "cooldownSeconds": 6.5, "durationSeconds": null}, {"name": "Breach", "input": "Primary / left-click with Breach selected.", "effect": "Launches upward from underwater and breaks through the surface.", "cooldownSeconds": 8, "durationSeconds": null}, {"name": "Hunter's Mark", "input": "Primary / left-click with Hunter's Mark selected and a valid target aimed at.", "effect": "Marks a valid target for 25 seconds; Bite gains 5/5.75/6.5/7.25 bonus damage by tier.", "cooldownSeconds": 24, "durationSeconds": 25}], "icons": ["stalker_bite.png", "surge.png", "dive.png", "breach.png", "hunters_mark.png"]}, {"name": "Travel", "role": "Overland exploration and mobility.", "tiered": false, "tierUnlock": "No class tier progression is wired for Travel.", "skins": ["Antelope", "Deer / Stag", "Horse", "Skeletal Horse", "Camel", "Fox"], "skinsCount": 6, "abilities": [{"name": "Wild Rush", "input": "Primary / left-click with Wild Rush selected while on land.", "effect": "Move at 1.75x current land speed.", "cooldownSeconds": 25, "durationSeconds": 5, "requirement": "Activate on land."}], "icons": ["Druid_Travel_Wild_Rush.png"]}, {"name": "Flight", "role": "Aerial exploration and mobility.", "tiered": false, "tierUnlock": "No class tier progression is wired for Flight.", "skins": ["Hawk", "Crow", "Bat / Snow Bat", "Duck", "Owl", "Parrot", "Pigeon", "Pterodactyl", "Raven"], "skinsCount": 9, "abilities": [{"name": "Tailwind", "input": "Primary / left-click with Tailwind selected while flying.", "effect": "Fly at 1.75x current flight speed.", "cooldownSeconds": 25, "durationSeconds": 5, "requirement": "Activate during flight."}, {"name": "Hawk Eyes", "input": "Hold left-click with Hawk Eyes selected; right-click remains the form wheel.", "effect": "6x zoom with a custom natural green/amber overlay and Druid ability icon.", "cooldownSeconds": null, "durationSeconds": "While the interaction is held"}], "icons": ["Druid_Flight_Tailwind.png", "Druid_Flight_Hawk_Eyes.png", "Druid_Hawk_Eyes.png"]}, {"name": "Springer", "role": "Jumping, movement and fall protection.", "tiered": false, "tierUnlock": "No class tier progression is wired for Springer.", "skins": ["Rabbit", "Bunny", "Green Frog", "Blue Frog", "Orange Frog", "Spider", "Cave Spider"], "skinsCount": 7, "abilities": [{"name": "Springer movement", "input": "Movement controls while transformed.", "effect": "Enhanced jumping and fall protection.", "cooldownSeconds": null, "durationSeconds": null}], "icons": []}, {"name": "Forager", "role": "Gathering, mining and traversal.", "tiered": true, "tierUnlock": "Starts at Uncommon; Shrine upgrades advance Ram/Forager through Verdant, Primal and Elder. Higher tiers admit additional ore/material groups.", "skins": ["Ram", "Goat", "Moose", "Warthog", "Bison", "Trilodon", "Sand Lizard"], "skinsCount": 7, "abilities": [{"name": "Strike", "input": "Primary / left-click while targeting a mineable block with the Forager tool.", "effect": "Mines one targeted block using current Forager tier and normal Hytale mining rules.", "cooldownSeconds": null, "durationSeconds": null}, {"name": "Drill", "input": "Primary / left-click while targeting a surface with Drill selected.", "effect": "Strikes up to 5 blocks in a line into the targeted surface; uses current tier and normal mining rules.", "cooldownSeconds": null, "durationSeconds": null}, {"name": "Sweep", "input": "Primary / left-click while targeting a surface with Sweep selected.", "effect": "Strikes up to 5 blocks in a horizontal row across the target; uses current tier and normal mining rules.", "cooldownSeconds": null, "durationSeconds": null}, {"name": "Quake", "input": "Primary / left-click while targeting a surface with Quake selected.", "effect": "Strikes up to 16 blocks in a 4x4 patch; uses current tier and normal mining rules.", "cooldownSeconds": null, "durationSeconds": null}], "tierMaterials": {"Uncommon": "Copper", "Verdant": "Adds iron, silver and gold", "Primal": "Adds thorium and cobalt", "Elder": "Adds adamantite and mithril"}, "miningRules": "Tool eligibility, unbreakable blocks and normal block drops are respected.", "icons": ["Druid_Forager_Strike.png", "Druid_Forager_Drill.png", "Druid_Forager_Sweep.png", "Druid_Forager_Quake.png"]}, {"name": "Aquatic", "role": "Fast swimming and underwater exploration, with lower combat emphasis than Stalker.", "tiered": false, "tierUnlock": "No class tier progression is wired for Aquatic.", "skins": ["Eel", "Bluegill", "Clownfish", "Pike", "Rainbow Trout", "Tang", "Frostgill", "Black Piranha", "Pufferfish"], "skinsCount": 9, "abilities": [{"name": "Riptide", "input": "Primary / left-click with Riptide selected while swimming.", "effect": "Swim at 1.75x current swim speed.", "cooldownSeconds": 25, "durationSeconds": 5, "requirement": "Activate while swimming."}], "icons": ["Druid_Aquatic_Riptide.png"]}, {"name": "Runeweaver", "role": "Ranged nature magic, healing and battlefield control.", "tiered": true, "tierUnlock": "Starts at Uncommon (Tier 1); progresses through Verdant, Primal and Elder.", "skins": ["Feran Windwalker", "Feran Burrower", "Feran Civilian", "Feran Longtooth", "Feran Sharptooth"], "skinsCount": 5, "abilities": [{"name": "Astral Pulse", "input": "Primary / left-click with Runeweaver Focus selected.", "effect": "Fast astral bolt for 10/12/14/16 damage by tier.", "cooldownSeconds": 0.55, "durationSeconds": null}, {"name": "Living Thorns", "input": "Primary / left-click while aiming at a point within 15 blocks.", "effect": "Roots hostile enemies in a 4-block field for 3 seconds; four damage pulses, tier damage 1 or 2 per tick.", "cooldownSeconds": 12, "durationSeconds": 3}, {"name": "Lunar Bloom", "input": "Primary / left-click while aiming at a point within 15 blocks.", "effect": "Creates a 12-block moonlit field for 10 seconds; heals players for 2/3/4/5 every 2 seconds by tier.", "cooldownSeconds": 15, "durationSeconds": 10}, {"name": "Constellation", "input": "Primary / left-click with Constellation selected.", "effect": "Calls 10 stars, one per second, onto hostile enemies within 15 blocks; each star deals 2/2.5/3/3.5 damage by tier.", "cooldownSeconds": 24, "durationSeconds": 10, "cooldownStarts": "After the first hit"}, {"name": "Nature's Wrath", "input": "Primary / left-click with Nature's Wrath selected.", "effect": "Forward wind burst in a 9-block, 80-degree cone that launches hostile enemies; no direct damage.", "cooldownSeconds": 18, "durationSeconds": null}, {"name": "Thunderstorm", "input": "Primary / left-click with Thunderstorm selected.", "effect": "Eight lightning waves within 12 blocks, one per second; up to two strikes per wave deal 4/5/6/7 damage in a 2.5-block splash and knock enemies upward.", "cooldownSeconds": 40, "durationSeconds": 8}], "icons": ["runeweaver_focus.png", "runeweaver_living_thorns.png", "runeweaver_lunar_bloom.png", "runeweaver_constellation.png", "runeweaver_natures_wrath.png", "runeweaver_thunderstorm.png"]}], "humanTotem": {"controls": [{"name": "Astral Pulse", "input": "Totem Primary / left-click.", "effect": "Fast astral projectile; fixed Human Tier 1 values; 0.55-second cadence.", "cooldownSeconds": 0.55, "durationSeconds": null}, {"name": "Forms and skins menu", "input": "Totem Secondary / right-click, or the dedicated Druid: Form Wheel input action.", "effect": "Opens the native Druid form wheel/menu; close an open page with Esc."}], "runestones": [{"name": "Rootlight Spirit", "input": "Equip in Runebinder's Lattice; activate with its assigned native Use Ability 2 or Use Ability 3 binding while Human and holding the Totem.", "effect": "Toggles a following light spirit; removed rune, unequipped Totem or transformation dismisses it. Also cleans up on death, disconnect and world change. No mana cost.", "cooldownSeconds": null, "durationSeconds": "Until dismissed or its owner becomes ineligible"}, {"name": "Living Thorns", "input": "Equip in Runebinder's Lattice; activate with its assigned native Use Ability 2 or Use Ability 3 binding while Human and holding the Totem.", "effect": "Four base pulses of 1 damage using the existing root effects; Human version stays Tier 1 regardless of Runeweaver tier. No mana cost.", "cooldownSeconds": 12, "durationSeconds": null, "cooldownCondition": "After affecting a hostile target"}], "runeEquipment": "Either runestone can occupy either native core ability slot; moving them in Runebinder's Lattice swaps their input/HUD position. These are separate from Runeweaver abilities and support runes do not alter their fixed Human values.", "crafting": {"location": "Druid Shrine → Tools; no Runeweaver upgrade is required.", "recipes": [{"name": "Rootlight Spirit", "ingredients": {"Any Wood": 1, "Sticks": 6, "Essence of Life": 2, "Crude Torch": 1}}, {"name": "Living Thorns", "ingredients": {"Sticks": 10, "Bone Fragments": 10, "Green Crystal Shards": 10, "Essence of Life": 10}}]}, "icons": ["runeweaver_astral_pulse.png", "rootlight_spirit.png", "runeweaver_living_thorns.png"]}, "hotkeysAndControls": {"controlScreenGroup": "Entries are named Druid: ... in Hytale Controls.", "defaultBindings": "All 12 actions ship unbound; players assign keys in Controls.", "actions": ["Form Wheel", "Return to Human / Last Form", "Guardian Form", "Warden Form", "Prowler Form", "Stalker Form", "Travel Form", "Flight Form", "Springer Form", "Forager Form", "Aquatic Form", "Runeweaver Form"], "behavior": ["Form Wheel opens the wheel only when no page or window is open; Esc closes an open page.", "The other 11 form actions do nothing while a page or window is open.", "Same-form action returns to Human; a different form action swaps directly; Human selects its saved last form with Return to Human / Last Form.", "Keys follow normal permission, cooldown, unlock and inventory-safety checks."]}, "progression": {"tieredClasses": ["Guardian", "Prowler", "Stalker", "Forager", "Warden", "Runeweaver"], "tiers": ["Uncommon (Tier 1)", "Verdant (Tier 2)", "Primal (Tier 3)", "Elder (Tier 4)"], "unlock": "All forms are unlocked by default. A companion mod can use DruidFormUnlocks.register to gate forms; the core mod does not require that companion mod.", "upgrade": "Class progression is saved separately per player and form. Shrine upgrades advance the six tiered classes; equipment/items and supported damage/healing/mining values adapt to the saved tier. Travel, Flight, Springer and Aquatic do not use the four-tier track.", "tieredAbilities": "Guardian/Bear, Prowler/Tiger, Stalker/Shark, Forager/Ram, Warden and Runeweaver abilities may use tier-specific items/values. Human Totem runes remain fixed at base values."}, "serverOwnerConfig": {"file": "run/druid_server_config.properties", "fileBehavior": "Optional; the mod does not create it. Missing or unreadable files use defaults.", "options": [{"key": "requireTotemToTransform", "type": "boolean", "default": false, "effect": "If true, restores the earlier transformation gate: a Druid item must be held or present on the hotbar. If false, hotkeys, wheel and /shapeshift do not require the Totem to transform."}]}, "compatibility": {"currentVersion": "3.8.0", "currentGame": "Hytale Update 8; manifest range >=0.8.0-pre.8 and <0.9.0, including 0.8.x.", "update7": "Use Druid Forms 3.7.3 for Hytale Update 7 (0.7.x). 3.7.4 is not the CurseForge release; its built-in-sound change is folded into 3.8.0.", "dependencies": "No HyUI or external mod dependency is required."}, "faqAndKnownIssues": [{"question": "Do I need the Totem to transform?", "answer": "No, not by default. A server owner can set requireTotemToTransform=true to restore the prior rule."}, {"question": "How do I bind the form keys?", "answer": "Open Hytale Controls and assign any of the 12 Druid: actions. They ship unbound."}, {"question": "Can the Form Wheel key close the Forms Menu or Lattice?", "answer": "No. Hytale doesn't pass Druid keys through while a menu or window is open. Press Esc to close it."}, {"question": "I see Druid data is unavailable. What should I do?", "answer": "This protection blocks a transform when item safety cannot be confirmed. For the documented recovery: leave only the Druid Totem in hotbar slot 1, leave and rejoin, transform, then restore the other hotbar items. Automatic retirement applies only when the old saved slots still match and extra items are ordinary items."}, {"question": "Do abilities change the world?", "answer": "Only Forager mining. It breaks the blocks you target using Hytale's normal mining rules and drops."}], "changelog": {"3.8.0": {"title": "Druid Forms 3.8.0 – Hytale Update 8", "intro": "For Hytale Update 8 (0.8.x). Changes since Druid Forms 3.7.3, the last version on CurseForge. The 3.7.4 sound update was never uploaded, so its changes are included here.", "sections": {"New": ["Hawk Eyes (Flight form). With Hawk Eyes selected, hold left-click for 6× zoom with its own Druid icon and custom green-and-amber overlay. Right-click still opens the Druid form wheel.", "Form hotkeys. Druid Forms now has 12 entries in Hytale's Controls screen, under Druid: .... None of them has a key by default; bind the ones you want in Controls. Form Wheel opens the wheel; close it with Esc. Return to Human / Last Form returns to Human or selects your last form. Each of the ten form keys shifts from Human, swaps from another form, or returns to Human if already in that form. Keys do nothing while a menu or window is open.", "Per-form camera zoom. Each form and Human remembers its own zoom level. A form you have never zoomed starts at your most recent zoom level.", "Lightning strike sounds. Every Thunderstorm bolt has its own electric crack, deep boom and ground slam.", "More admin commands (druidforms.admin): /druid help, /druid list, /druid info <player>, /druid human <player>, /druid tier <player> <class> <1-4>, /druid cooldown <player>."], "Changed": ["Hytale Update 8 support. Runs on the Update 8 pre-release, 0.8.0 and later 0.8.x versions.", "No Totem needed to transform. Hotkeys, form wheel or /shapeshift work without holding the Totem. The Totem still powers Astral Pulse, Forms Menu and runes in Human form. Set requireTotemToTransform=true in druid_server_config.properties to restore the prior rule.", "Warden heals favor the most injured. Gaia's Touch heals the most injured player within 8 blocks, including the caster. Life Seed, Spring of Renewal and Nature's Resurgence heal up to 50% more on badly hurt targets.", "Built-in Hytale sounds. Runeweaver and Warden spells use Hytale's own sounds; the mod no longer ships audio files.", "Heavier Constellation impacts with a louder magic impact, crystal sparkle and deep ground thump."], "Fixed": ["Older saved hotbar snapshots no longer block transforming when every saved item remains in the same slot and any extra items are ordinary; the stale backup is retired automatically.", "Totems kept in storage are no longer deleted on form changes. Returning to Human does not grant a Totem the player did not have, unless requireTotemToTransform=true.", "Thunderstorm lightning strike sounds no longer go silent when several enemies are hit at once."], "Recovery": "If Druid data is unavailable, leave only the Druid Totem in hotbar slot 1, leave and rejoin, transform, then put the other items back.", "ModAuthors": "DruidFormUnlocks.register lets a companion mod gate forms; all forms are unlocked by default.", "Compatibility": "Requires Hytale Update 8. Players on Update 7 (0.7.x) should use 3.7.3.", "Support": "Please report Update 8 issues, especially in multiplayer."}}, "olderVersionsShort": [{"version": "3.7.4", "summary": "Update 7 0.7.7 compatibility and audio switch to Hytale built-in sounds; never uploaded, folded into 3.8.0."}, {"version": "3.7.3", "summary": "Transform and inventory safety hotfix: stale hotbar snapshot reconciliation, prevention of occupied-slot overwrites, and improved safety diagnostics."}, {"version": "3.7.2", "summary": "Human Totem magic: Astral Pulse and equippable Rootlight Spirit and Living Thorns runestones through Runebinder's Lattice."}, {"version": "3.7.1", "summary": "Update 7 stabilization: native UI migration, Prowler Stealth and Wolf crash fixes, Bite/Rend, persistence and inventory safeguards, and ability presentation improvements. Its audio redistribution hold applied at the time."}]}}</script>
+<script>
+const DRAFT = false;
+const D = JSON.parse(document.getElementById('guide-data').textContent);
+const FORM_ICON = {Guardian:'bear',Warden:'warden',Prowler:'tiger',Stalker:'shark',Travel:'antelope',Flight:'hawk',Springer:'rabbit',Forager:'ram',Aquatic:'aquatic',Runeweaver:'runeweaver'};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md = s => esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const base = p => p ? 'icons/' + p.split('/').pop() : '';
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const flag = o => DRAFT && o && o.unverified ? ' <span class="check" title="Not yet confirmed in game">to confirm</span>' : '';
+const list = a => (a||[]).map(x => `<li>${md(typeof x==='string'?x:JSON.stringify(x))}</li>`).join('');
+const secs = n => n==null ? '' : (typeof n==='number' ? `${n}s` : n);
+
+function stats(a){
+  const out=[];
+  if(a.cooldownSeconds!=null) out.push(`cooldown ${secs(a.cooldownSeconds)}`);
+  if(a.durationSeconds!=null) out.push(`lasts ${secs(a.durationSeconds)}`);
+  if(a.attackIntervalSeconds!=null) out.push(`every ${secs(a.attackIntervalSeconds)}`);
+  return out.length ? `<div class="stats">${out.map(s=>`<span class="stat">${esc(s)}</span>`).join('')}</div>` : '';
+}
+function abilityHTML(a, icon){
+  const img = icon ? `<img src="${icon}" alt="" loading="lazy">` : `<div class="ph" aria-hidden="true">${esc(a.name[0])}</div>`;
+  return `<div class="ability" data-search="${esc((a.name+' '+a.effect+' '+a.input).toLowerCase())}">${img}<div>
+    <h4>${esc(a.name)}${flag(a)}</h4><div class="input">${md(a.input)}</div><p>${md(a.effect)}</p>${stats(a)}</div></div>`;
+}
+
+const o=D.overview, g=D.gettingStarted, ht=D.humanTotem, hk=D.hotkeysAndControls, pr=D.progression, sc=D.serverOwnerConfig, cp=D.compatibility, cl=D.changelog;
+const latest = cl[D.release] || Object.values(cl)[0];
+const totalSkins = D.forms.reduce((n,f)=>n+(f.skinsCount||0),0);
+
+document.getElementById('app').innerHTML = `
+<section class="hero">
+  <div>
+    <div class="eyebrow">Hytale mod · version ${esc(D.release)}</div>
+    <h1>Become the wild.</h1>
+    <p class="lede">${md(o.pitch)}</p>
+    <div class="facts">
+      <span class="chip">${D.forms.length} forms</span><span class="chip">${totalSkins} creature skins</span>
+      <span class="chip">4 tiers</span><span class="chip amber">For Hytale Update 8</span>
+    </div>
+  </div>
+  <div class="wheel" aria-label="Pick a form">
+    ${D.forms.map(f=>`<button data-form="${slug(f.name)}" title="${esc(f.name)}"><span class="tile"><img src="forms/${FORM_ICON[f.name]||'bear'}.png" alt=""></span><span class="lbl">${esc(f.name)}</span></button>`).join('')}
+  </div>
+</section>
+
+<section class="block" id="start">
+  <div class="block-head"><div><div class="eyebrow">Getting started</div><h2>Install, then shift</h2></div>
+  <p>${md(cp.currentGame)} Still on Update 7? ${md(cp.update7)}</p></div>
+  <div class="steps">
+    <div class="step"><div class="eyebrow">1 · Install</div><h3>Add the mod</h3><ul>${list(g.install)}</ul></div>
+    <div class="step"><div class="eyebrow">2 · The Totem</div><h3>Druid Totem</h3><p>${md(g.totem.purpose)}</p><p class="input" style="color:var(--muted);font-size:.9rem">${md(g.totem.details)}</p>
+      ${g.totem.recipe && g.totem.recipe.note ? `<p style="font-size:.9rem;color:var(--muted)">${md(g.totem.recipe.note)}${flag(g.totem.recipe)}</p>`:''}</div>
+    <div class="step"><div class="eyebrow">3 · Transform</div><h3>Three ways to shift</h3><ul>
+      <li><b>Hotkeys:</b> ${md(g.transform.hotkeys)}</li><li><b>Form wheel:</b> ${md(g.transform.formWheel)}</li>
+      <li><b>Command:</b> ${md(g.transform.command)}</li>${g.transform.menuCommand?`<li><b>Menu:</b> ${md(g.transform.menuCommand)}</li>`:''}</ul></div>
+  </div>
+</section>
+
+<section class="block" id="forms">
+  <div class="block-head"><div><div class="eyebrow">The forms</div><h2>Ten shapes, ten roles</h2></div><div class="search"><input id="q" type="search" placeholder="Search abilities, e.g. zoom" aria-label="Search abilities"></div></div>
+  <p style="color:var(--muted);margin:-8px 0 16px">Pick a form to see its abilities, skins and how it unlocks.</p>
+  <div class="forms-grid" role="tablist">${D.forms.map(f=>`<button class="form-card" role="tab" data-form="${slug(f.name)}" aria-selected="false">
+    <img src="forms/${FORM_ICON[f.name]||'bear'}.png" alt=""><span><b>${esc(f.name)}</b><small>${esc(f.role)}</small></span></button>`).join('')}</div>
+  <div id="sheet"></div>
+</section>
+
+<section class="block" id="totem">
+  <div class="block-head"><div><div class="eyebrow">Human form</div><h2>Human Totem magic</h2></div><p>${md(ht.runeEquipment)}</p></div>
+  <div class="cols">
+    <div class="panel"><h3>Totem abilities</h3><div class="abilities">${ht.controls.map((a,i)=>abilityHTML(a, a.name==='Astral Pulse'?base(ht.icons[0]):'')).join('')}</div></div>
+    <div class="panel"><h3>Runestones</h3><div class="abilities">${ht.runestones.map((a,i)=>abilityHTML(a, base(ht.icons[i+1]))).join('')}</div>
+      ${ht.crafting?`<p style="color:var(--muted);font-size:.9rem"><b>Crafting:</b> ${md(ht.crafting.location)} ${md(ht.crafting.notes||'')}</p>`:''}</div>
+  </div>
+</section>
+
+<section class="block" id="hotkeys">
+  <div class="block-head"><div><div class="eyebrow">Controls</div><h2>Form hotkeys</h2></div><p>${md(hk.defaultBindings)}</p></div>
+  <div class="cols">
+    <div class="panel"><h3>In Controls, under “${esc(hk.controlScreenGroup)}”</h3><ul>${list(hk.actions)}</ul></div>
+    <div class="panel"><h3>How they behave</h3><ul>${list(hk.behavior)}</ul></div>
+  </div>
+</section>
+
+<section class="block" id="progression">
+  <div class="block-head"><div><div class="eyebrow">Progression</div><h2>Grow through four tiers</h2></div><p>${md(pr.unlock)}</p></div>
+  <div class="tier-track">${pr.tiers.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+  <div class="cols" style="margin-top:20px">
+    <div class="panel"><h3>Upgrading</h3><p>${md(pr.upgrade)}</p><p style="color:var(--muted)">${md(pr.tieredAbilities)}</p></div>
+    <div class="panel"><h3>Classes with tiers</h3><div class="skins">${pr.tieredClasses.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>
+  </div>
+</section>
+
+<section class="block" id="server">
+  <div class="block-head"><div><div class="eyebrow">Server owners</div><h2>Configuration</h2></div><p>${md(sc.fileBehavior)}</p></div>
+  <p style="margin-bottom:12px">File: <code>${esc(sc.file)}</code></p>
+  <div class="tablebox"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody>
+    ${sc.options.map(op=>`<tr><td><code>${esc(op.key)}</code></td><td><code>${esc(op.default)}</code></td><td>${md(op.effect)}</td></tr>`).join('')}
+  </tbody></table></div>
+  <p style="margin-top:12px;color:var(--muted);font-size:.9rem">${md(cp.dependencies)}</p>
+</section>
+
+<section class="block" id="faq">
+  <div class="block-head"><div><div class="eyebrow">Help</div><h2>FAQ and known issues</h2></div></div>
+  ${D.faqAndKnownIssues.map(q=>`<details><summary>${esc(q.question)}</summary><p>${md(q.answer)}</p></details>`).join('')}
+</section>
+
+<section class="block cl" id="changelog">
+  <div class="block-head"><div><div class="eyebrow">Changelog</div><h2>${esc(latest.title)}</h2></div><p>${md(latest.intro)}</p></div>
+  ${['New','Changed','Fixed'].filter(k=>latest.sections[k]).map(k=>`<h4>${k}</h4><ul>${list(latest.sections[k])}</ul>`).join('')}
+  ${latest.sections.Recovery?`<h4>Still blocked by “Druid data is unavailable”?</h4><p>${md(latest.sections.Recovery)}</p>`:''}
+  <div class="older">${(cl.olderVersionsShort||[]).map(v=>`<div><b>${esc(v.version)}</b><span>${md(v.summary)}</span></div>`).join('')}</div>
+</section>
+
+${DRAFT && D.disagreementsWithLegacyCurseForgeDescription ? `<section class="block" id="draft-notes"><div class="draft">
+  <div class="eyebrow">Draft notes (hidden when published)</div>
+  <p>Where the current CurseForge description disagrees with the mod's code:</p>
+  <ul>${D.disagreementsWithLegacyCurseForgeDescription.map(x=>`<li><b>Old page:</b> ${md(x.legacyClaim)}<br><b>Guide says:</b> ${md(x.guideValue)}</li>`).join('')}</ul>
+  <p>Screenshots that would help: ${esc((D.draftScreenshots||[]).join('; '))}.</p>
+</div></section>`:''}
+<footer>Druid Forms ${esc(D.release)} for ${md(cp.currentGame)} · by RD</footer>`;
+
+function openForm(id, scroll){
+  const f = D.forms.find(x=>slug(x.name)===id) || D.forms[0];
+  document.querySelectorAll('.form-card').forEach(b=>b.setAttribute('aria-selected', b.dataset.form===slug(f.name)));
+  const icons = f.icons || [];
+  document.getElementById('sheet').innerHTML = `<div class="sheet" role="tabpanel">
+    <div><div class="portrait"><img src="forms/${FORM_ICON[f.name]||'bear'}.png" alt=""></div>
+      <div class="meta"><div><div class="eyebrow">Unlock</div>${md(f.tierUnlock)}</div>
+      <div><div class="eyebrow">${f.skinsCount} skins</div><div class="skins">${f.skins.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div></div></div>
+    <div><div class="eyebrow">${f.tiered?'Tiered class':'Utility form'}</div><h2>${esc(f.name)}</h2><p style="color:var(--muted)">${md(f.role)}</p>
+      <div class="abilities">${f.abilities.map((a,i)=>abilityHTML(a, base(icons[i]))).join('')}</div></div></div>`;
+  if(scroll) document.getElementById('forms').scrollIntoView();
+  applySearch();
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-form]'); if(!b) return;
+  history.replaceState(null,'','#'+b.dataset.form); openForm(b.dataset.form, b.closest('.wheel'));
+});
+const q = document.getElementById('q');
+function applySearch(){
+  const t = q.value.trim().toLowerCase();
+  document.querySelectorAll('.ability').forEach(el=>{ el.hidden = t && !el.dataset.search.includes(t); });
+}
+q.addEventListener('input', ()=>{
+  const t=q.value.trim().toLowerCase();
+  if(t){ const f=D.forms.find(f=>f.abilities.some(a=>(a.name+' '+a.effect).toLowerCase().includes(t)));
+    const cur=document.querySelector('.form-card[aria-selected="true"]');
+    if(f && !(cur && D.forms.find(x=>slug(x.name)===cur.dataset.form).abilities.some(a=>(a.name+' '+a.effect).toLowerCase().includes(t)))) openForm(slug(f.name)); }
+  applySearch();
+});
+const h = location.hash.slice(1);
+openForm(D.forms.some(f=>slug(f.name)===h) ? h : 'flight', false);
+if(h && D.forms.some(f=>slug(f.name)===h)) document.getElementById('forms').scrollIntoView();
+</script>
